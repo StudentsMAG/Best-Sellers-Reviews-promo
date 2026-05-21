@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Sellers Reviews — Promo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8961E;
+    --gold-light: #E8B84B;
+    --gold-pale: #F5D98A;
+    --dark: #0A0A0F;
+    --dark-2: #111118;
+    --dark-3: #1A1A26;
+    --white: #FFFFFF;
+    --off-white: #F5F0E8;
+    --gray: #888899;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .poster {
+    width: 680px;
+    min-height: 960px;
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(200,150,30,0.2);
+  }
+
+  /* Background texture */
+  .poster::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 600px 400px at 80% 20%, rgba(200,150,30,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 600px at 10% 80%, rgba(200,150,30,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Diagonal gold line accent */
+  .diagonal-accent {
+    position: absolute;
+    top: 0;
+    right: 120px;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(200,150,30,0.3) 30%, rgba(200,150,30,0.3) 70%, transparent);
+    transform: rotate(8deg);
+    transform-origin: top center;
+  }
+
+  /* TOP SECTION */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 40px 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .brand-tag {
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .launch-badge {
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  /* HERO WHY SECTION */
+  .hero {
+    padding: 50px 40px 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .why-intro {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .why-intro::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--white);
+    margin-bottom: 0;
+  }
+
+  .hero-question .highlight {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-statement {
+    margin-top: 24px;
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    max-width: 480px;
+  }
+
+  .hero-statement strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* GOLD DIVIDER */
+  .gold-line {
+    margin: 40px 40px;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    position: relative;
+    z-index: 2;
+  }
+
+  /* WHY BLOCK */
+  .why-block {
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .why-statement {
+    background: linear-gradient(135deg, rgba(200,150,30,0.12), rgba(200,150,30,0.04));
+    border-left: 3px solid var(--gold);
+    padding: 24px 28px;
+    margin-bottom: 32px;
+  }
+
+  .why-statement p {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--off-white);
+    line-height: 1.6;
+  }
+
+  .why-statement .author-tag {
+    margin-top: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  /* BOOK FEATURES */
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .feature-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(200,150,30,0.15);
+    padding: 20px;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+
+  .feature-item:hover {
+    border-color: rgba(200,150,30,0.4);
+  }
+
+  .feature-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: rgba(200,150,30,0.2);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .feature-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .feature-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* CHAPTERS LIST */
+  .chapters {
+    padding: 32px 40px 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .chapters-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .chapters-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .chapter-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .chapter-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .chapter-text {
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.4;
+    font-weight: 400;
+  }
+
+  /* BOTTOM CTA */
+  .cta-section {
+    margin: 40px 40px 0;
+    background: linear-gradient(135deg, rgba(200,150,30,0.15), rgba(200,150,30,0.05));
+    border: 1px solid rgba(200,150,30,0.3);
+    padding: 32px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .price-block {
+    flex-shrink: 0;
+  }
+
+  .price-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .price-old {
+    font-size: 14px;
+    color: var(--gray);
+    text-decoration: line-through;
+    margin-bottom: 2px;
+  }
+
+  .price-new {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .price-currency {
+    font-size: 16px;
+    font-weight: 400;
+    vertical-align: super;
+  }
+
+  .cta-right {
+    flex: 1;
+    text-align: right;
+  }
+
+  .cta-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .cta-link {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .cta-link:hover {
+    background: var(--gold-light);
+  }
+
+  /* FOOTER */
+  .poster-footer {
+    padding: 24px 40px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    margin-top: 32px;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .brand-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  .brand-sub {
+    font-size: 10px;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+
+  .footer-contact {
+    text-align: right;
+  }
+
+  .footer-url {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 500;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .footer-whatsapp {
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 0.5px;
+  }
+
+  /* DECORATIVE CORNER */
+  .corner-tl {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60px;
+    height: 60px;
+    border-top: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+    z-index: 3;
+  }
+
+  .corner-br {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 60px;
+    height: 60px;
+    border-bottom: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+    z-index: 3;
+  }
+
+  /* VOLUME BADGE */
+  .vol-badge {
+    position: absolute;
+    top: 24px;
+    right: 40px;
+    text-align: center;
+    z-index: 3;
+  }
+
+  .vol-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .vol-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: rgba(200,150,30,0.15);
+    line-height: 1;
+  }
+
+  /* Stagger animation */
+  .hero, .why-block, .features-grid, .chapters, .cta-section, .poster-footer {
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero { animation-delay: 0.1s; }
+  .why-block { animation-delay: 0.25s; }
+  .features-grid { animation-delay: 0.4s; }
+  .chapters { animation-delay: 0.5s; }
+  .cta-section { animation-delay: 0.65s; }
+  .poster-footer { animation-delay: 0.8s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="poster">
+  <div class="corner-tl"></div>
+  <div class="corner-br"></div>
+  <div class="diagonal-accent"></div>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <span class="brand-tag">Studentz · Collection Éditoriale</span>
+    <span class="launch-badge">Prix de lancement</span>
+  </div>
+
+  <!-- HERO WHY -->
+  <div class="hero">
+    <div class="why-intro">Pourquoi ce livre existe</div>
+    <h1 class="hero-question">
+      Tu travailles dur.<br>
+      Mais ton business<br>
+      <span class="highlight">stagne encore.</span>
+    </h1>
+    <p class="hero-statement">
+      Le problème n'est pas ton talent. Ni ta motivation.<br>
+      <strong>C'est que personne ne t'a donné les bonnes méthodes —<br>
+      adaptées à ta réalité, à ton marché africain.</strong>
+    </p>
+  </div>
+
+  <div class="gold-line"></div>
+
+  <!-- WHY BLOCK -->
+  <div class="why-block">
+    <div class="why-statement">
+      <p>Depuis 2006, j'ai vu des centaines de jeunes ambitieux abandonner leurs rêves. Pas par manque de talent. Par manque de méthodes, de structure et d'accompagnement.</p>
+      <div class="author-tag">— Patrick NGOUNOU, Fondateur de Studentz</div>
+    </div>
+  </div>
+
+  <!-- FEATURES GRID -->
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-number">06</div>
+      <div class="feature-title">Bestsellers mondiaux</div>
+      <div class="feature-desc">Décryptés, simplifiés et adaptés à ta réalité africaine</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-number">81</div>
+      <div class="feature-title">Pages actionnables</div>
+      <div class="feature-desc">Pas de théorie inutile. Chaque page est un outil</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-number">08</div>
+      <div class="feature-title">Études de cas réelles</div>
+      <div class="feature-desc">Douala · Dakar · Abidjan · Kinshasa · Cotonou</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-number">30</div>
+      <div class="feature-title">Jours de plan d'action</div>
+      <div class="feature-desc">Jour par jour. Pas à pas. Sans te submerger</div>
+    </div>
+  </div>
+
+  <!-- CHAPTERS -->
+  <div class="chapters">
+    <div class="chapters-label">Ce que tu vas maîtriser</div>
+    <div class="chapters-list">
+      <div class="chapter-item">
+        <div class="chapter-dot"></div>
+        <div class="chapter-text">Construire des systèmes qui libèrent ton temps</div>
+      </div>
+      <div class="chapter-item">
+        <div class="chapter-dot"></div>
+        <div class="chapter-text">Installer des habitudes qui font croître ton business</div>
+      </div>
+      <div class="chapter-item">
+        <div class="chapter-dot"></div>
+        <div class="chapter-text">Tester une idée sans perdre ton argent</div>
+      </div>
+      <div class="chapter-item">
+        <div class="chapter-dot"></div>
+        <div class="chapter-text">Trouver ta mission pour attirer tes clients</div>
+      </div>
+      <div class="chapter-item">
+        <div class="chapter-dot"></div>
+        <div class="chapter-text">Te concentrer dans un monde de distractions</div>
+      </div>
+      <div class="chapter-item">
+        <div class="chapter-dot"></div>
+        <div class="chapter-text">Prospecter chaque jour sans budget publicitaire</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="price-block">
+      <div class="price-label">Prix de lancement</div>
+      <div class="price-old">5 000 FCFA</div>
+      <div class="price-new"><span class="price-currency">XAF </span>3 500</div>
+    </div>
+    <div class="cta-right">
+      <div class="cta-text">Offre limitée dans le temps.<br>Le prix monte dès la fin du lancement.</div>
+      <a class="cta-link" href="https://selar.com/15ilhyx070" target="_blank">
+        Obtenir le livre →
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="poster-footer">
+    <div class="footer-brand">
+      <div class="brand-icon">S</div>
+      <div>
+        <div class="brand-name">BEST SELLERS REVIEWS</div>
+        <div class="brand-sub">Volume 1 · Collection Studentz · 2026</div>
+      </div>
+    </div>
+    <div class="footer-contact">
+      <span class="footer-url">www.studentz.africa</span>
+      <span class="footer-whatsapp">hello@studentz.africa</span>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
